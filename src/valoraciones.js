@@ -140,11 +140,16 @@ if (langSelector) {
 
 // --- Feedback popup ---
 function mostrarMensaje(key, type = "error") {
-  const mensaje = t[key] || key;
+  const mensaje =
+    (window.translations && window.translations[key]) ||
+    t[key] ||
+    key;
+
   const popup = document.createElement("div");
   popup.className = "feedback-popup " + type;
   popup.textContent = mensaje;
   document.body.appendChild(popup);
+
   setTimeout(() => popup.remove(), 4000);
 }
 
