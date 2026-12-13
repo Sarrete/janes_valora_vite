@@ -249,7 +249,8 @@ form.addEventListener("submit", async (e) => {
   } finally {
     isSubmitting = false;
     submitBtn.disabled = false;
-    submitBtn.textContent = "Enviar";
+    submitBtn.textContent =
+    t["reviews.submit"] || "Enviar valoración";
   }
 });
 
