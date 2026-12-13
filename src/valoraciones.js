@@ -369,6 +369,10 @@ function renderReviews() {
 
 // Re-renderizar cuando cambie el idioma
 document.addEventListener("translationsLoaded", () => {
+  if (window.translations) {
+    t = window.translations;
+  }
+
   renderReviews();
 });
 
