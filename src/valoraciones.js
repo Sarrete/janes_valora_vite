@@ -264,17 +264,21 @@ let mostrandoTodas = false;
 
 onSnapshot(q, (snapshot) => {
   const nuevas = [];
+
   snapshot.forEach((doc) => {
     const data = doc.data();
+
     if (!data?.nombre || typeof data.rating !== "number") return;
+
     nuevas.push({
       nombre: data.nombre,
-      comentario: data.comentario || "Sin comentario",
+      comentario: data.comentario || (t["reviews.noComment"] || "Sin comentario"),
       rating: data.rating,
       photoURL: data.photoURL || null,
       expanded: false
     });
   });
+
   todasLasReseñas = nuevas;
   renderReviews();
 });
@@ -282,7 +286,11 @@ onSnapshot(q, (snapshot) => {
 // Render de reseñas
 function renderReviews() {
   reviewsContainer.innerHTML = "";
-  const lista = mostrandoTodas ? todasLasReseñas : todasLasReseñas.slice(0, 3);
+
+  const lista = mostrandoTodas
+    ? todasLasReseñas
+    : todasLasReseñas.slice(0, 3);
+
   lista.forEach((r) => {
     const div = document.createElement("div");
     div.classList.add("review-card");
@@ -293,36 +301,52 @@ function renderReviews() {
 
     const starsP = document.createElement("p");
     starsP.classList.add("stars-display");
-    starsP.textContent = "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
+    starsP.textContent =
+      "★".repeat(r.rating) + "☆".repeat(5 - r.rating);
     div.appendChild(starsP);
 
     const p = document.createElement("p");
     p.classList.add("review-text");
-    const comentarioSeguro = sanitizeText(String(r.comentario));
+
+    const comentarioSeguro = sanitizeText(
+      String(r.comentario)
+    );
+
     const textoCorto =
       comentarioSeguro.length > 120
         ? comentarioSeguro.slice(0, 120) + "..."
         : comentarioSeguro;
-    p.textContent = r.expanded ? comentarioSeguro : textoCorto;
+
+    p.textContent = r.expanded
+      ? comentarioSeguro
+      : textoCorto;
+
     div.appendChild(p);
 
     if (comentarioSeguro.length > 120) {
       const btnVerMas = document.createElement("button");
+
       btnVerMas.classList.add("ver-mas");
       btnVerMas.type = "button";
-      btnVerMas.innerText = r.expanded ? "Ver menos" : "Ver más";
+
+      btnVerMas.innerText = r.expanded
+        ? (t["reviews.viewLess"] || "Ver menos")
+        : (t["reviews.viewMore"] || "Ver más");
+
       btnVerMas.addEventListener("click", () => {
         r.expanded = !r.expanded;
         renderReviews();
       });
+
       div.appendChild(btnVerMas);
     }
 
     if (r.photoURL) {
       const img = document.createElement("img");
       img.src = r.photoURL;
-      img.alt = "Foto de la valoración";
+      img.alt = t["reviews.photoAlt"] || "Foto valoración";
       img.loading = "lazy";
+
       div.appendChild(img);
     }
 
@@ -330,9 +354,16 @@ function renderReviews() {
   });
 
   if (verTodasBtn) {
-    verTodasBtn.textContent = mostrandoTodas ? "Ver menos" : "Ver todas";
+    verTodasBtn.textContent = mostrandoTodas
+      ? (t["reviews.viewAllLess"] || "Ver menos valoraciones")
+      : (t["reviews.viewAll"] || "Ver todas las valoraciones");
   }
 }
+
+// Re-renderizar cuando cambie el idioma
+document.addEventListener("translationsLoaded", () => {
+  renderReviews();
+});
 
 // Botón global "Ver todas"
 if (verTodasBtn) {
