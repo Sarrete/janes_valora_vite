@@ -292,7 +292,7 @@ export async function handler(event) {
         statusCode: 429,
         headers,
         body: JSON.stringify({
-          error: "Ya enviaste una valoración hace poco",
+          error: "tooManyRequests",
         }),
       };
     }
