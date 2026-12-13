@@ -206,7 +206,7 @@ export async function handler(event) {
         statusCode: 400,
         headers,
         body: JSON.stringify({
-          error: "Comentario contiene contenido prohibido",
+          error: "forbiddenWord",
         }),
       };
     }
@@ -254,7 +254,7 @@ export async function handler(event) {
           return {
             statusCode: 400,
             headers,
-            body: JSON.stringify({ error: "La imagen no proviene del preset autorizado" }),
+            body: JSON.stringify({ error: "invalidImagePreset" }),
           };
         }
 
@@ -273,7 +273,7 @@ export async function handler(event) {
         return {
           statusCode: 400,
           headers,
-          body: JSON.stringify({ error: "URL de imagen inválida" }),
+          body: JSON.stringify({ error: "invalidUrl" }),
         };
       }
     }
@@ -322,7 +322,7 @@ export async function handler(event) {
     return {
       statusCode: 500,
       headers: securityHeaders,
-      body: JSON.stringify({ error: "Error interno del servidor" }),
+      body: JSON.stringify({ error: "serverError" }),
     };
   }
 }
