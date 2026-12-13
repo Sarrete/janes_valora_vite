@@ -160,8 +160,9 @@ form.addEventListener("submit", async (e) => {
   isSubmitting = true;
   const submitBtn = form.querySelector('button[type="submit"]');
   submitBtn.disabled = true;
-  submitBtn.textContent = "Enviando...";
-
+  submitBtn.textContent =
+  t["reviews.sending"] || "Enviando...";
+  
   try {
     const rawName = document.getElementById("name").value;
     const rawComment = document.getElementById("comment").value;
